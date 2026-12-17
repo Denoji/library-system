@@ -1,0 +1,10 @@
+<meta charset="UTF-8">
+<h1>{{ title }}</h1>
+<p><a href="/">กลับหน้าแรก</a></p>
+
+{% for book in books %}
+<form method="post">
+  {{ book[1] }}
+  <button name="id" value="{{ book[0] }}">{{ button }}</button>
+</form>
+{% endfor %}

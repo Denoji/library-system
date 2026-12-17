@@ -1,25 +1,34 @@
 import sqlite3
-from flask import Flask, render_template
+from flask import Flask, render_template, request, redirect
 
 app = Flask(__name__)
 
-def get_db():
-    return sqlite3.connect('library.db')
-
-# สร้างตารางหนังสือ และใส่หนังสือตัวอย่าง
-db = get_db()
-db.execute('CREATE TABLE IF NOT EXISTS books (id INTEGER PRIMARY KEY, title TEXT, status TEXT)')
-if db.execute('SELECT COUNT(*) FROM books').fetchone()[0] == 0:
-    db.execute("INSERT INTO books (title, status) VALUES ('Java เบื้องต้น', 'ว่าง')")
-    db.execute("INSERT INTO books (title, status) VALUES ('ฐานข้อมูล', 'ถูกยืมแล้ว')")
-db.commit()
-db.close()
+def run_sql(sql, values=()):
+    db = sqlite3.connect('library.db')
+    rows = db.execute(sql, values).fetchall()
+    db.commit()
+    db.close()
+    return rows
 
 @app.route('/')
 def home():
-    db = get_db()
-    books = db.execute('SELECT * FROM books').fetchall()
-    db.close()
+    books = run_sql('SELECT * FROM books')
     return render_template('index.html', books=books)
+
+@app.route('/borrow', methods=['GET', 'POST'])
+def borrow():
+    if request.method == 'POST':
+        run_sql("UPDATE books SET status='ถูกยืมแล้ว' WHERE id=?", (request.form['id'],))
+        return redirect('/')
+    books = run_sql("SELECT * FROM books WHERE status='ว่าง'")
+    return render_template('action.html', title='ยืมหนังสือ', button='ยืม', books=books)
+
+@app.route('/return', methods=['GET', 'POST'])
+def return_book():
+    if request.method == 'POST':
+        run_sql("UPDATE books SET status='ว่าง' WHERE id=?", (request.form['id'],))
+        return redirect('/')
+    books = run_sql("SELECT * FROM books WHERE status='ถูกยืมแล้ว'")
+    return render_template('action.html', title='คืนหนังสือ', button='คืน', books=books)
 
 app.run(debug=True)
