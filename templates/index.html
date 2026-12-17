@@ -4,7 +4,7 @@
 <p><a href="/borrow">ยืมหนังสือ</a> | <a href="/return">คืนหนังสือ</a></p>
 <p>
   {% if session.user %}
-    สวัสดี {{ session.user }} | <a href="/logout">ออกจากระบบ</a>
+    <a href="/history">ประวัติการยืม</a> | สวัสดี {{ session.user }} | <a href="/logout">ออกจากระบบ</a>
   {% else %}
     <a href="/register">สมัครสมาชิก</a> | <a href="/login">เข้าสู่ระบบ</a>
   {% endif %}
