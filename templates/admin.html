@@ -1,0 +1,26 @@
+<meta charset="UTF-8">
+<link rel="stylesheet" href="/static/style.css">
+<h1>ผู้ดูแลระบบ</h1>
+<p><a href="/">หน้าแรก</a> | <a href="/logout">ออกจากระบบ</a></p>
+
+<h2>เพิ่มหนังสือ</h2>
+<form method="post">
+  <input name="title" placeholder="ชื่อหนังสือ" required>
+  <button>เพิ่ม</button>
+</form>
+
+<h2>ข้อมูลสมาชิก</h2>
+<table cellpadding="8">
+  <tr><th>รหัส</th><th>ชื่อผู้ใช้</th></tr>
+  {% for user in users %}
+  <tr><td>{{ user[0] }}</td><td>{{ user[1] }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>หนังสือที่ถูกยืม</h2>
+<table cellpadding="8">
+  <tr><th>หนังสือ</th><th>ผู้ยืม</th><th>วันที่ยืม</th></tr>
+  {% for loan in loans %}
+  <tr><td>{{ loan[0] }}</td><td>{{ loan[1] }}</td><td>{{ loan[2] }}</td></tr>
+  {% endfor %}
+</table>

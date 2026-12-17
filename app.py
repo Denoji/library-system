@@ -88,4 +88,25 @@ def history():
     loans = run_sql('SELECT books.title, loans.borrowed_at, loans.returned_at FROM loans JOIN books ON books.id=loans.book_id WHERE loans.username=? ORDER BY loans.id DESC', (session['user'],))
     return render_template('history.html', loans=loans)
 
+@app.route('/admin/login', methods=['GET', 'POST'])
+def admin_login():
+    error = ''
+    if request.method == 'POST':
+        if request.form['username'] == 'adminde3' and request.form['password'] == '4321':
+            session['admin'] = True
+            return redirect('/admin')
+        error = 'ชื่อหรือรหัสผ่านไม่ถูกต้อง'
+    return render_template('auth.html', title='เข้าสู่ระบบผู้ดูแล', error=error)
+
+@app.route('/admin', methods=['GET', 'POST'])
+def admin():
+    if 'admin' not in session:
+        return redirect('/admin/login')
+    if request.method == 'POST':
+        run_sql("INSERT INTO books (title, status) VALUES (?, 'ว่าง')", (request.form['title'],))
+        return redirect('/admin')
+    users = run_sql('SELECT id, username FROM users')
+    loans = run_sql('SELECT books.title, loans.username, loans.borrowed_at FROM loans JOIN books ON books.id=loans.book_id WHERE loans.returned_at IS NULL')
+    return render_template('admin.html', users=users, loans=loans)
+
 app.run(debug=True)
