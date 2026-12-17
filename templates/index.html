@@ -1,6 +1,13 @@
 <meta charset="UTF-8">
 <h1>ระบบยืมคืนหนังสือ</h1>
 <p><a href="/borrow">ยืมหนังสือ</a> | <a href="/return">คืนหนังสือ</a></p>
+<p>
+  {% if session.user %}
+    สวัสดี {{ session.user }} | <a href="/logout">ออกจากระบบ</a>
+  {% else %}
+    <a href="/register">สมัครสมาชิก</a> | <a href="/login">เข้าสู่ระบบ</a>
+  {% endif %}
+</p>
 
 <table border="1" cellpadding="8">
   <tr><th>ชื่อหนังสือ</th><th>สถานะ</th></tr>

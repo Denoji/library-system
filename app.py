@@ -1,7 +1,9 @@
 import sqlite3
-from flask import Flask, render_template, request, redirect
+from flask import Flask, render_template, request, redirect, session
+from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
+app.secret_key = 'library-secret'
 
 def run_sql(sql, values=()):
     db = sqlite3.connect('library.db')
@@ -10,10 +12,45 @@ def run_sql(sql, values=()):
     db.close()
     return rows
 
+run_sql('CREATE TABLE IF NOT EXISTS books (id INTEGER PRIMARY KEY, title TEXT, status TEXT)')
+run_sql('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, username TEXT UNIQUE, password TEXT)')
+if not run_sql('SELECT * FROM books'):
+    run_sql("INSERT INTO books (title, status) VALUES ('Java เบื้องต้น', 'ว่าง'), ('ฐานข้อมูล', 'ว่าง')")
+
 @app.route('/')
 def home():
     books = run_sql('SELECT * FROM books')
     return render_template('index.html', books=books)
+
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    error = ''
+    if request.method == 'POST':
+        name = request.form['username']
+        password = generate_password_hash(request.form['password'])
+        if run_sql('SELECT * FROM users WHERE username=?', (name,)):
+            error = 'ชื่อนี้มีคนใช้แล้ว'
+        else:
+            run_sql('INSERT INTO users (username, password) VALUES (?, ?)', (name, password))
+            return redirect('/login')
+    return render_template('auth.html', title='สมัครสมาชิก', error=error)
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    error = ''
+    if request.method == 'POST':
+        name = request.form['username']
+        user = run_sql('SELECT password FROM users WHERE username=?', (name,))
+        if user and check_password_hash(user[0][0], request.form['password']):
+            session['user'] = name
+            return redirect('/')
+        error = 'ชื่อหรือรหัสผ่านไม่ถูกต้อง'
+    return render_template('auth.html', title='เข้าสู่ระบบ', error=error)
+
+@app.route('/logout')
+def logout():
+    session.clear()
+    return redirect('/')
 
 @app.route('/borrow', methods=['GET', 'POST'])
 def borrow():
