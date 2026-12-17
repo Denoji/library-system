@@ -1,0 +1,9 @@
+body { max-width: 640px; margin: 48px auto; padding: 0 20px;
+       font-family: sans-serif; background: #fafafa; color: #111; }
+h1 { border-bottom: 3px solid #111; padding-bottom: 12px; }
+a { color: #111; }
+table { width: 100%; border: 0; border-collapse: collapse; }
+th, td { border: 0; border-bottom: 1px solid #ddd; text-align: left; }
+input { padding: 8px; border: 1px solid #111; }
+button { padding: 8px 20px; background: #111; color: #fff; border: 0; cursor: pointer; }
+form { margin-bottom: 12px; }

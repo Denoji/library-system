@@ -14,9 +14,11 @@ def run_sql(sql, values=()):
 
 run_sql('CREATE TABLE IF NOT EXISTS books (id INTEGER PRIMARY KEY, title TEXT, status TEXT)')
 run_sql('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, username TEXT UNIQUE, password TEXT)')
-if not run_sql('SELECT * FROM books'):
-    run_sql("INSERT INTO books (title, status) VALUES ('Java เบื้องต้น', 'ว่าง'), ('ฐานข้อมูล', 'ว่าง')")
-
+run_sql("DELETE FROM books WHERE title IN ('Java เบื้องต้น', 'ฐานข้อมูล')")
+for title in ['ประวัติศาสตร์ Hip Hop', 'แต่งตัวสไตล์ Hip Hop', 'Underground ไทย', 'ศิลปะการเขียนแรป', 'Streetwear มินิมอล']:
+    if not run_sql('SELECT * FROM books WHERE title=?', (title,)):
+        run_sql("INSERT INTO books (title, status) VALUES (?, 'ว่าง')", (title,))
+        
 @app.route('/')
 def home():
     books = run_sql('SELECT * FROM books')
