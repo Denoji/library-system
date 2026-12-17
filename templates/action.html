@@ -1,11 +1,20 @@
-<meta charset="UTF-8">
-<link rel="stylesheet" href="/static/style.css">
-<h1>{{ title }}</h1>
-<p><a href="/">กลับหน้าแรก</a></p>
+{% extends "base.html" %}
+{% from "macros.html" import cover %}
+{% block content %}
+<h2>{{ title }}</h2>
 
-{% for book in books %}
-<form method="post">
-  {{ book[1] }}
-  <button name="id" value="{{ book[0] }}">{{ button }}</button>
-</form>
-{% endfor %}
+<div class="grid">
+  {% for book in books %}
+  <div class="card">
+    {{ cover(book) }}
+    <form method="post">
+      <button name="id" value="{{ book[0] }}">{{ button }}เล่มนี้</button>
+    </form>
+  </div>
+  {% else %}
+  <p class="empty">
+    {% if button == 'ยืม' %}ตอนนี้ไม่มีหนังสือว่างให้ยืม{% else %}ตอนนี้คุณไม่มีหนังสือที่ยืมอยู่{% endif %}
+  </p>
+  {% endfor %}
+</div>
+{% endblock %}

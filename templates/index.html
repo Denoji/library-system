@@ -1,19 +1,14 @@
-<meta charset="UTF-8">
-<link rel="stylesheet" href="/static/style.css">
-<h1>ระบบยืมคืนหนังสือ</h1>
-<p><a href="/borrow">ยืมหนังสือ</a> | <a href="/return">คืนหนังสือ</a></p>
-<p>
-  {% if session.user %}
-    <a href="/history">ประวัติการยืม</a> | สวัสดี {{ session.user }} | <a href="/logout">ออกจากระบบ</a>
-  {% else %}
-    <a href="/register">สมัครสมาชิก</a> | <a href="/login">เข้าสู่ระบบ</a>
-  {% endif %}
-</p>
-
-<table border="1" cellpadding="8">
-  <tr><th>ชื่อหนังสือ</th><th>สถานะ</th></tr>
+{% extends "base.html" %}
+{% from "macros.html" import cover %}
+{% block content %}
+<h2>หนังสือทั้งหมด</h2>
+<div class="grid">
   {% for book in books %}
-  <tr><td>{{ book[1] }}</td><td>{{ book[2] }}</td></tr>
+  <div class="card">
+    {{ cover(book) }}
+    <span class="status {{ 'free' if book[2] == 'ว่าง' else 'busy' }}">● {{ book[2] }}</span>
+  </div>
   {% endfor %}
-</table>
-<p><a href="/admin">สำหรับผู้ดูแลระบบ</a></p>
+</div>
+<p><a href="/admin">Admin</a></p>
+{% endblock %}

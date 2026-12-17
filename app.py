@@ -15,7 +15,7 @@ def run_sql(sql, values=()):
 run_sql('CREATE TABLE IF NOT EXISTS books (id INTEGER PRIMARY KEY, title TEXT, status TEXT)')
 run_sql('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, username TEXT UNIQUE, password TEXT)')
 run_sql('CREATE TABLE IF NOT EXISTS loans (id INTEGER PRIMARY KEY, username TEXT, book_id INTEGER, borrowed_at TEXT, returned_at TEXT)')
-for title in ['ประวัติศาสตร์ Hip Hop', 'แต่งตัวสไตล์ Hip Hop', 'Underground ไทย', 'ศิลปะการเขียนแรป', 'Streetwear มินิมอล']:
+for title in ['ประวัติศาสตร์ Hip Hop', 'แต่งตัวสไตล์ Hip Hop', 'Underground ไทย', 'ศิลปะการเขียนแรป', 'Streetwear มินิมอล', 'Trap คืออะไร ?', 'DJ and Producer', 'ทำบีทเบื้องต้น', 'กราฟฟิตี้ข้างถนน', 'รองเท้าผ้าใบกับฮิปฮอป']:
     if not run_sql('SELECT * FROM books WHERE title=?', (title,)):
         run_sql("INSERT INTO books (title, status) VALUES (?, 'ว่าง')", (title,))
 
@@ -44,6 +44,7 @@ def login():
         name = request.form['username']
         user = run_sql('SELECT password FROM users WHERE username=?', (name,))
         if user and check_password_hash(user[0][0], request.form['password']):
+            session.clear()
             session['user'] = name
             return redirect('/')
         error = 'ชื่อหรือรหัสผ่านไม่ถูกต้อง'
@@ -93,6 +94,7 @@ def admin_login():
     error = ''
     if request.method == 'POST':
         if request.form['username'] == 'adminde3' and request.form['password'] == '4321':
+            session.clear()
             session['admin'] = True
             return redirect('/admin')
         error = 'ชื่อหรือรหัสผ่านไม่ถูกต้อง'

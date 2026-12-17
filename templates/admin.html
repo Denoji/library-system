@@ -1,26 +1,33 @@
-<meta charset="UTF-8">
-<link rel="stylesheet" href="/static/style.css">
-<h1>ผู้ดูแลระบบ</h1>
-<p><a href="/">หน้าแรก</a> | <a href="/logout">ออกจากระบบ</a></p>
+{% extends "base.html" %}
+{% block content %}
+<h2>ผู้ดูแลระบบ</h2>
 
-<h2>เพิ่มหนังสือ</h2>
-<form method="post">
+<h3 class="sub">เพิ่มหนังสือ</h3>
+<form method="post" class="inline">
   <input name="title" placeholder="ชื่อหนังสือ" required>
   <button>เพิ่ม</button>
 </form>
 
-<h2>ข้อมูลสมาชิก</h2>
-<table cellpadding="8">
+<h3 class="sub">ข้อมูลสมาชิก</h3>
+<table>
   <tr><th>รหัส</th><th>ชื่อผู้ใช้</th></tr>
   {% for user in users %}
   <tr><td>{{ user[0] }}</td><td>{{ user[1] }}</td></tr>
   {% endfor %}
 </table>
 
-<h2>หนังสือที่ถูกยืม</h2>
-<table cellpadding="8">
+<h3 class="sub">หนังสือที่ถูกยืม</h3>
+<table>
   <tr><th>หนังสือ</th><th>ผู้ยืม</th><th>วันที่ยืม</th></tr>
   {% for loan in loans %}
   <tr><td>{{ loan[0] }}</td><td>{{ loan[1] }}</td><td>{{ loan[2] }}</td></tr>
+  {% else %}
+  <tr><td colspan="3" class="empty">ไม่มีหนังสือที่ถูกยืมอยู่</td></tr>
   {% endfor %}
 </table>
+{% endblock %}
+
+.error { color: #ff7b6b; background: rgba(255,123,107,.12); border: 1px solid #ff7b6b; padding: 10px 14px; border-radius: 10px; max-width: 420px; }
+.sub { color: #ffcf9e; margin: 26px 0 10px; }
+.inline { display: flex; gap: 10px; max-width: 520px; }
+.inline input { margin: 0; }

@@ -1,12 +1,14 @@
-<meta charset="UTF-8">
-<link rel="stylesheet" href="/static/style.css">
-<h1>{{ title }}</h1>
-<p style="color:red">{{ error }}</p>
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ title }}</h2>
 
-<form method="post">
-  <p>ชื่อผู้ใช้ <input name="username" required></p>
-  <p>รหัสผ่าน <input type="password" name="password" required></p>
+{% if error %}<p class="error">⚠ {{ error }}</p>{% endif %}
+
+<form method="post" class="narrow">
+  <label>ชื่อผู้ใช้</label>
+  <input name="username" required>
+  <label>รหัสผ่าน</label>
+  <input type="password" name="password" required>
   <button>{{ title }}</button>
 </form>
-
-<p><a href="/">กลับหน้าแรก</a></p>
+{% endblock %}

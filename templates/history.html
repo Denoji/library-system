@@ -1,11 +1,20 @@
-<meta charset="UTF-8">
-<link rel="stylesheet" href="/static/style.css">
-<h1>ประวัติการยืมคืน</h1>
-<p><a href="/">กลับหน้าแรก</a></p>
+{% extends "base.html" %}
+{% block content %}
+<h2>ประวัติการยืมคืน</h2>
 
-<table cellpadding="8">
+<table>
   <tr><th>หนังสือ</th><th>วันที่ยืม</th><th>วันที่คืน</th></tr>
   {% for loan in loans %}
-  <tr><td>{{ loan[0] }}</td><td>{{ loan[1] }}</td><td>{{ loan[2] or 'ยังไม่คืน' }}</td></tr>
+  <tr>
+    <td>📖 {{ loan[0] }}</td>
+    <td>{{ loan[1] }}</td>
+    <td>
+      {% if loan[2] %}<span class="free">{{ loan[2] }}</span>
+      {% else %}<span class="busy">ยังไม่คืน</span>{% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="3" class="empty">ยังไม่มีประวัติการยืม</td></tr>
   {% endfor %}
 </table>
+{% endblock %}

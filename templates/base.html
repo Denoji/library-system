@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Books & Beats Library</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-text">
+    <span class="pill"><i></i> BOOKS &amp; BEATS LIBRARY</span>
+    <div class="hero-title">ห้องสมุด Hip pop</div>
+    <div class="hero-sub">แหล่งรวมความรู้ในวงการ และ สิ่งที่ยังไม่รู้เกี่ยวกับวัฒนธรรม Hip Hop</div>
+    <div class="chips">
+      <span>🎤 Hip Hop</span><span>👟 Streetwear</span><span>🎧 DJ &amp; Beats</span><span>🎨 Graffiti</span>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <div class="hero-vinyl"><div class="hero-label">♫</div></div>
+    <div class="hero-bk hb1"></div>
+    <div class="hero-bk hb2"></div>
+    <div class="hero-bk hb3"></div>
+  </div>
+</div>
+
+<div class="nav">
+  <a class="btn" href="/">🏠 หน้าแรก</a>
+  <a class="btn" href="/borrow">📚 ยืมหนังสือ</a>
+  <a class="btn" href="/return">↩ คืนหนังสือ</a>
+  {% if session.user %}
+    <a class="btn" href="/history">🕘 ประวัติการยืม</a>
+    <span class="hello">สวัสดี {{ session.user }}</span>
+    <a class="btn ghost" href="/logout">ออกจากระบบ</a>
+  {% else %}
+    <a class="btn" href="/register">✚ สมัครสมาชิก</a>
+    <a class="btn ghost" href="/login">เข้าสู่ระบบ</a>
+  {% endif %}
+</div>
+
+<div class="panel">
+{% block content %}{% endblock %}
+</div>
+</body>
+</html>
