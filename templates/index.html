@@ -1,0 +1,9 @@
+<meta charset="UTF-8">
+<h1>ระบบยืมคืนหนังสือ</h1>
+
+<table border="1" cellpadding="8">
+  <tr><th>ชื่อหนังสือ</th><th>สถานะ</th></tr>
+  {% for book in books %}
+  <tr><td>{{ book[1] }}</td><td>{{ book[2] }}</td></tr>
+  {% endfor %}
+</table>
